@@ -1,0 +1,966 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Mani Bharathi &amp; Sarubala — Wedding Invitation</title>
+  <!-- Google Fonts: Cinzel, Cinzel Decorative, Great Vibes, Playfair Display, Montserrat, Noto Serif Tamil -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@400;700&family=Cinzel:wght@400;500;600;700&family=Great+Vibes&family=Montserrat:wght@300;400;500;600&family=Noto+Serif+Tamil:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400;1,600&display=swap" rel="stylesheet" />
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    :root {
+      --maroon: #5e1820;
+      --maroon-deep: #3b0c12;
+      --maroon-soft: #7b2431;
+      --ivory: #faf6f0;
+      --ivory-card: #fffcf7;
+      --gold: #c59b46;
+      --gold-light: #e8cc8c;
+      --gold-dark: #8f6823;
+      --ink: #2c1a1d;
+      --muted: #6f5659;
+      --border: #e5d5b7;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      font-family: 'Montserrat', sans-serif;
+      background-color: var(--ivory);
+      color: var(--ink);
+      overflow-x: hidden;
+      background-image:
+        radial-gradient(circle at 15% 10%, rgba(197, 155, 70, 0.12), transparent 36%),
+        radial-gradient(circle at 85% 30%, rgba(94, 24, 32, 0.06), transparent 40%),
+        radial-gradient(circle at 50% 85%, rgba(197, 155, 70, 0.10), transparent 45%);
+    }
+
+    /* Lock scrolling while cover gate is closed */
+    body.cover-locked {
+      overflow: hidden !important;
+      height: 100vh;
+    }
+
+    .font-monogram {
+      font-family: 'Cinzel Decorative', 'Cinzel', serif;
+    }
+
+    .font-heading {
+      font-family: 'Cinzel', serif;
+    }
+
+    .font-script {
+      font-family: 'Great Vibes', cursive;
+    }
+
+    .font-serif-display {
+      font-family: 'Playfair Display', serif;
+    }
+
+    .font-tamil {
+      font-family: 'Noto Serif Tamil', serif;
+    }
+
+    /* Top Scroll Progress Bar */
+    #scrollProgress {
+      position: fixed;
+      top: 0;
+      left: 0;
+      height: 3px;
+      width: 0%;
+      background: linear-gradient(90deg, var(--maroon), var(--gold), var(--gold-light), var(--maroon));
+      z-index: 60;
+      transition: width 0.08s linear;
+    }
+
+    /* =========================================================
+       1. FULL-SCREEN OPENING COVER GATE ("CLICK TO OPEN")
+    ========================================================== */
+    #coverGate {
+      position: fixed;
+      inset: 0;
+      z-index: 100;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+    }
+
+    #coverGate.opened {
+      pointer-events: none;
+    }
+
+    .cover-door {
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      width: 50.5%;
+      background: radial-gradient(circle at 50% 35%, #6e1c26 0%, #4b1119 60%, #31090e 100%);
+      transition: transform 1.1s cubic-bezier(0.77, 0, 0.175, 1), opacity 0.85s ease 0.25s;
+      z-index: 1;
+    }
+
+    .cover-door.left {
+      left: 0;
+      border-right: 1px solid rgba(232, 204, 140, 0.35);
+      box-shadow: inset -24px 0 60px rgba(0, 0, 0, 0.28);
+    }
+
+    .cover-door.right {
+      right: 0;
+      border-left: 1px solid rgba(232, 204, 140, 0.35);
+      box-shadow: inset 24px 0 60px rgba(0, 0, 0, 0.28);
+    }
+
+    #coverGate.opened .cover-door.left {
+      transform: translateX(-102%);
+      opacity: 0;
+    }
+
+    #coverGate.opened .cover-door.right {
+      transform: translateX(102%);
+      opacity: 0;
+    }
+
+    .cover-content {
+      position: relative;
+      z-index: 2;
+      text-align: center;
+      padding: 28px 20px;
+      transition: transform 0.65s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.5s ease;
+    }
+
+    #coverGate.opened .cover-content {
+      opacity: 0;
+      transform: scale(1.06) translateY(-18px);
+    }
+
+    @keyframes haloPulse {
+      0%, 100% {
+        box-shadow:
+          0 0 0 10px rgba(197, 155, 70, 0.14),
+          0 0 42px rgba(232, 204, 140, 0.34),
+          inset 0 0 24px rgba(0, 0, 0, 0.45);
+      }
+      50% {
+        box-shadow:
+          0 0 0 20px rgba(197, 155, 70, 0.24),
+          0 0 68px rgba(232, 204, 140, 0.56),
+          inset 0 0 24px rgba(0, 0, 0, 0.4);
+      }
+    }
+
+    .seal-btn {
+      position: relative;
+      width: 176px;
+      height: 176px;
+      margin: 0 auto 24px;
+      border-radius: 999px;
+      background: radial-gradient(circle at 35% 30%, #7d222e, #3f0d14 75%);
+      border: 2px solid var(--gold-light);
+      animation: haloPulse 2.8s ease-in-out infinite;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: transform 0.35s ease;
+    }
+
+    .seal-btn::before {
+      content: "";
+      position: absolute;
+      inset: 11px;
+      border-radius: 999px;
+      border: 1px dashed rgba(232, 204, 140, 0.7);
+    }
+
+    .seal-btn:hover {
+      transform: scale(1.06);
+    }
+
+    .open-invite-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 12px 28px;
+      border-radius: 999px;
+      border: 1px solid #f1daa0;
+      background: linear-gradient(135deg, #d7b162 0%, #c59b46 50%, #e8cc8c 100%);
+      color: #31090e;
+      font-size: 0.8rem;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      font-weight: 700;
+      cursor: pointer;
+      box-shadow: 0 10px 28px rgba(0, 0, 0, 0.32), 0 0 24px rgba(232, 204, 140, 0.3);
+      transition: transform 0.25s ease, box-shadow 0.25s ease;
+    }
+
+    .open-invite-btn:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 14px 34px rgba(0, 0, 0, 0.38), 0 0 32px rgba(232, 204, 140, 0.45);
+    }
+
+    /* =========================================================
+       2. NON-OVERLAPPING TOP HEADER BAR ("M & S" BADGE)
+    ========================================================== */
+    #topHeaderBar {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      z-index: 45;
+      height: 64px;
+      padding: 0 18px;
+      display: flex;
+      align-items: center;
+      justify-content: flex-start;
+      background: linear-gradient(to bottom, rgba(49, 9, 14, 0.92), rgba(49, 9, 14, 0.65) 75%, rgba(49, 9, 14, 0));
+      opacity: 0;
+      transform: translateY(-10px);
+      transition: opacity 0.6s ease 0.8s, transform 0.6s ease 0.8s;
+      pointer-events: none;
+    }
+
+    body:not(.cover-locked) #topHeaderBar {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    #topHeaderBar a {
+      pointer-events: auto;
+    }
+
+    /* Main Content Fade-In after Opening */
+    #mainInvitation {
+      transition: opacity 0.9s ease 0.35s, transform 0.9s cubic-bezier(0.22, 1, 0.36, 1) 0.35s;
+    }
+
+    body.cover-locked #mainInvitation {
+      opacity: 0;
+      transform: translateY(20px);
+    }
+
+    /* Subtle South Indian Royal Frame */
+    .royal-frame {
+      position: relative;
+      background: var(--ivory-card);
+      border: 1px solid var(--border);
+      box-shadow: 0 22px 60px rgba(59, 12, 18, 0.09);
+    }
+
+    .royal-frame::before {
+      content: "";
+      position: absolute;
+      inset: 8px;
+      border: 1px solid rgba(197, 155, 70, 0.45);
+      border-radius: inherit;
+      pointer-events: none;
+    }
+
+    /* Hero Section with Clean Royal Maroon & Antique Gold Gradient Background */
+    #hero {
+      position: relative;
+      background-color: #5e1820;
+      background-image:
+        radial-gradient(circle at 50% 28%, rgba(232, 204, 140, 0.14) 0%, transparent 55%),
+        radial-gradient(circle at 18% 75%, rgba(197, 155, 70, 0.08) 0%, transparent 45%),
+        linear-gradient(165deg, #3b0c12 0%, #5e1820 55%, #461017 100%);
+    }
+
+    /* Scroll reveal animations */
+    .reveal {
+      opacity: 0;
+      transform: translateY(32px);
+      transition: opacity 0.85s cubic-bezier(0.22, 1, 0.36, 1), transform 0.85s cubic-bezier(0.22, 1, 0.36, 1);
+      will-change: opacity, transform;
+    }
+
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .reveal-delay-1 { transition-delay: 0.12s; }
+    .reveal-delay-2 { transition-delay: 0.24s; }
+
+    /* Hero Scroll Indicator */
+    @keyframes gentleBounce {
+      0%, 100% { transform: translateY(0); opacity: 0.72; }
+      50% { transform: translateY(8px); opacity: 1; }
+    }
+
+    .scroll-indicator {
+      animation: gentleBounce 2.2s ease-in-out infinite;
+    }
+
+    /* Scratch Card Styling */
+    .scratch-container {
+      position: relative;
+      width: 100%;
+      max-width: 420px;
+      height: 175px;
+      margin: 0 auto;
+      border-radius: 18px;
+      overflow: hidden;
+      border: 2px solid var(--gold);
+      box-shadow: 0 14px 32px rgba(59, 12, 18, 0.14);
+      user-select: none;
+    }
+
+    .scratch-content {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(145deg, #fffaf1 0%, #f7ebd4 100%);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 16px;
+    }
+
+    #scratchCanvas {
+      position: relative;
+      z-index: 2;
+      width: 100%;
+      height: 100%;
+      display: block;
+      cursor: grab;
+      touch-action: none;
+    }
+
+    #scratchCanvas:active {
+      cursor: grabbing;
+    }
+
+    /* Timeline vertical line */
+    .timeline-line {
+      position: absolute;
+      left: 20px;
+      top: 12px;
+      bottom: 12px;
+      width: 2px;
+      background: linear-gradient(to bottom, transparent, var(--gold), var(--gold), transparent);
+    }
+
+    @media (min-width: 768px) {
+      .timeline-line {
+        left: 50%;
+        transform: translateX(-50%);
+      }
+    }
+
+    /* Custom Toast Notification */
+    #toast {
+      position: fixed;
+      bottom: 24px;
+      left: 50%;
+      transform: translateX(-50%) translateY(90px);
+      background: var(--maroon-deep);
+      color: var(--ivory);
+      border: 1px solid var(--gold);
+      padding: 12px 22px;
+      border-radius: 999px;
+      font-size: 0.9rem;
+      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.25);
+      opacity: 0;
+      transition: transform 0.35s ease, opacity 0.35s ease;
+      z-index: 130;
+      white-space: nowrap;
+    }
+
+    #toast.show {
+      transform: translateX(-50%) translateY(0);
+      opacity: 1;
+    }
+  </style>
+</head>
+<body class="cover-locked antialiased selection:bg-[#5e1820] selection:text-[#faf6f0]">
+  <!-- Top Scroll Progress Bar -->
+  <div id="scrollProgress"></div>
+
+  <!-- Toast Message Box -->
+  <div id="toast" role="status" aria-live="polite"></div>
+
+  <!-- =========================================================
+       1. FULL-SCREEN OPENING COVER GATE ("CLICK TO OPEN")
+  ========================================================== -->
+  <div id="coverGate" role="dialog" aria-modal="true" aria-label="Open Wedding Invitation">
+    <div class="cover-door left">
+      <svg class="absolute top-5 left-5 w-16 h-16 sm:w-24 sm:h-24 text-[#e8cc8c]/40 pointer-events-none" viewBox="0 0 100 100" fill="none">
+        <path d="M8 92V20C8 13.37 13.37 8 20 8H92" stroke="currentColor" stroke-width="1.6"/>
+        <path d="M18 82V26C18 21.58 21.58 18 26 18H82" stroke="currentColor" stroke-width="1"/>
+      </svg>
+      <svg class="absolute bottom-5 left-5 w-16 h-16 sm:w-24 sm:h-24 text-[#e8cc8c]/40 pointer-events-none -rotate-90" viewBox="0 0 100 100" fill="none">
+        <path d="M8 92V20C8 13.37 13.37 8 20 8H92" stroke="currentColor" stroke-width="1.6"/>
+        <path d="M18 82V26C18 21.58 21.58 18 26 18H82" stroke="currentColor" stroke-width="1"/>
+      </svg>
+    </div>
+
+    <div class="cover-door right">
+      <svg class="absolute top-5 right-5 w-16 h-16 sm:w-24 sm:h-24 text-[#e8cc8c]/40 pointer-events-none rotate-90" viewBox="0 0 100 100" fill="none">
+        <path d="M8 92V20C8 13.37 13.37 8 20 8H92" stroke="currentColor" stroke-width="1.6"/>
+        <path d="M18 82V26C18 21.58 21.58 18 26 18H82" stroke="currentColor" stroke-width="1"/>
+      </svg>
+      <svg class="absolute bottom-5 right-5 w-16 h-16 sm:w-24 sm:h-24 text-[#e8cc8c]/40 pointer-events-none rotate-180" viewBox="0 0 100 100" fill="none">
+        <path d="M8 92V20C8 13.37 13.37 8 20 8H92" stroke="currentColor" stroke-width="1.6"/>
+        <path d="M18 82V26C18 21.58 21.58 18 26 18H82" stroke="currentColor" stroke-width="1"/>
+      </svg>
+    </div>
+
+    <div class="cover-content">
+      <button id="coverSealBtn" type="button" class="seal-btn" aria-label="Click M &amp; S seal to open invitation">
+        <span class="font-monogram text-4xl sm:text-5xl font-bold tracking-wider text-[#f3dfb0]">M &amp; S</span>
+      </button>
+      <p class="font-heading uppercase tracking-[0.34em] text-xs sm:text-sm text-[#e8cc8c] font-medium mb-6">Wedding Invitation</p>
+      <button id="openInviteBtn" type="button" class="open-invite-btn">
+        Open Invitation
+      </button>
+    </div>
+  </div>
+
+  <!-- =========================================================
+       2. NON-OVERLAPPING TOP HEADER BAR ("M & S" BADGE)
+  ========================================================== -->
+  <header id="topHeaderBar">
+    <a
+      href="#hero"
+      class="inline-flex items-center justify-center px-3.5 py-1.5 rounded-full border border-[#e8cc8c]/70 bg-[#3b0c12]/80 backdrop-blur-md text-[#f3dfb0] font-monogram text-sm font-bold tracking-widest shadow-md hover:border-[#f3dfb0] transition"
+      aria-label="Back to top"
+    >
+      M &amp; S
+    </a>
+  </header>
+
+  <!-- =========================================================
+       3. MAIN SCROLLABLE WRAPPER
+  ========================================================== -->
+  <main id="mainInvitation" class="w-full">
+    <!-- =========================================================
+         HERO SECTION
+    ========================================================== -->
+    <section
+      id="hero"
+      class="relative min-h-screen flex flex-col items-center justify-center px-5 pt-24 pb-16 text-center overflow-hidden"
+    >
+      <!-- Corner Decorative Flourishes -->
+      <svg class="absolute top-14 left-4 w-16 h-16 sm:w-24 sm:h-24 text-[#e8cc8c]/35 pointer-events-none z-10" viewBox="0 0 100 100" fill="none">
+      <div class="relative z-10 w-full max-w-3xl mx-auto flex flex-col items-center text-center">
+        <p class="font-script text-3xl sm:text-4xl text-[#e8cc8c] mb-5 drop-shadow">We’re getting married</p>
+
+        <h1 class="w-full flex flex-col items-center justify-center text-center mb-7 select-none">
+          <span class="font-serif-display text-4xl sm:text-6xl md:text-7xl font-semibold tracking-wide text-[#faf6f0] leading-[1.15] drop-shadow-md">
+            Mani Bharathi
+          </span>
+          <span class="font-script text-4xl sm:text-5xl md:text-6xl text-[#e8cc8c] leading-[1.05] my-2 drop-shadow">
+            &amp;
+          </span>
+          <span class="font-serif-display text-4xl sm:text-6xl md:text-7xl font-semibold tracking-wide text-[#faf6f0] leading-[1.15] drop-shadow-md">
+            Sarubala
+          </span>
+        </h1>
+
+        <p class="text-sm sm:text-base text-[#f3e6cf] max-w-xl mx-auto leading-relaxed mb-10 drop-shadow font-light">
+          With joy in our hearts, we invite you and your family to bless us as we begin our life together.
+        </p>
+
+        <!-- Scroll Indicator -->
+        <a href="#couple" class="scroll-indicator mt-6 inline-flex flex-col items-center gap-2 text-[#e8cc8c]/90 hover:text-white transition">
+          <span class="text-xs uppercase tracking-[0.25em]">Scroll to explore</span>
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M19.5 8.25l-7.5 7.5-7.5-7.5" />
+          </svg>
+        </a>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         4. COUPLE & FAMILIES SECTION
+    ========================================================== -->
+    <section id="couple" class="px-5 py-20 sm:py-24 max-w-5xl mx-auto">
+      <div class="text-center max-w-2xl mx-auto mb-14 reveal">
+        <p class="font-heading text-xs uppercase tracking-[0.28em] text-[#8f6823] font-semibold mb-3">Together With Our Families</p>
+        <h2 class="font-serif-display text-4xl sm:text-5xl font-semibold text-[#5e1820]">The Groom &amp; The Bride</h2>
+        <div class="flex items-center justify-center gap-3 mt-5">
+          <span class="h-px w-16 bg-gradient-to-r from-transparent to-[#c59b46]"></span>
+          <span class="w-2 h-2 rotate-45 bg-[#c59b46]"></span>
+          <span class="h-px w-16 bg-gradient-to-l from-transparent to-[#c59b46]"></span>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-6 sm:gap-8">
+        <!-- Groom Card -->
+        <article class="royal-frame rounded-3xl p-8 sm:p-10 text-center flex flex-col items-center justify-center reveal reveal-delay-1">
+          <div class="w-12 h-12 mx-auto mb-4 rounded-full bg-[#5e1820]/10 border border-[#c59b46]/50 flex items-center justify-center text-[#5e1820]">
+            <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M15.75 6a3.75 3.75 0 11-7.5 0 3.75 3.75 0 017.5 0zM4.501 20.118a7.5 7.5 0 0114.998 0A17.933 17.933 0 0112 21.75c-2.676 0-5.216-.584-7.499-1.632z" />
+            </svg>
+          </div>
+          <p class="font-heading uppercase tracking-[0.24em] text-xs font-semibold text-[#8f6823] mb-2">The groom</p>
+          <h3 class="font-serif-display text-3xl sm:text-4xl font-semibold text-[#5e1820] text-center leading-tight mb-3">Mani Bharathi</h3>
+          <div class="h-px w-14 bg-[#c59b46]/60 mx-auto my-4"></div>
+          <p class="font-heading text-xs text-[#6f5659] uppercase tracking-[0.2em] mb-1">Son of</p>
+          <p class="font-serif-display text-2xl font-medium text-[#2c1a1d] text-center">Sasikumar &amp; Pattu</p>
+        </article>
+
+        <!-- Bride Card -->
+        <article class="royal-frame rounded-3xl p-8 sm:p-10 text-center flex flex-col items-center justify-center reveal reveal-delay-2">
+          <div class="w-12 h-12 mx-auto mb-4 rounded-full bg-[#5e1820]/10 border border-[#c59b46]/50 flex items-center justify-center text-[#5e1820]">
+            <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M21 8.25c0-2.485-2.099-4.5-4.688-4.5-1.935 0-3.597 1.126-4.312 2.733-.715-1.607-2.377-2.733-4.313-2.733C5.1 3.75 3 5.765 3 8.25c0 7.22 9 12 9 12s9-4.78 9-12Z" />
+            </svg>
+          </div>
+          <p class="font-heading uppercase tracking-[0.24em] text-xs font-semibold text-[#8f6823] mb-2">The bride</p>
+          <h3 class="font-serif-display text-3xl sm:text-4xl font-semibold text-[#5e1820] text-center leading-tight mb-3">Sarubala</h3>
+          <div class="h-px w-14 bg-[#c59b46]/60 mx-auto my-4"></div>
+          <p class="font-heading text-xs text-[#6f5659] uppercase tracking-[0.2em] mb-1">Daughter of</p>
+          <p class="font-serif-display text-2xl font-medium text-[#2c1a1d] text-center">Muthu &amp; Santhi</p>
+        </article>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         5. SAVE THE DATE & INTERACTIVE GOLD-FOIL SCRATCH CARD
+    ========================================================== -->
+    <section id="save-the-date" class="px-5 py-16 sm:py-20 bg-[#f4ebdc]/60 border-y border-[#e5d5b7]">
+      <div class="max-w-2xl mx-auto text-center reveal">
+        <p class="font-heading text-xs uppercase tracking-[0.28em] text-[#8f6823] font-semibold mb-2">Reveal Our Celebration</p>
+        <h2 class="font-serif-display text-4xl sm:text-5xl font-semibold text-[#5e1820] mb-2">Save the date</h2>
+        <p class="font-script text-3xl text-[#6f5659] mb-8">Scratch the card to see it</p>
+
+        <div class="scratch-container">
+          <div class="scratch-content">
+            <span class="text-xs uppercase tracking-[0.2em] text-[#8f6823] font-semibold mb-1">We Are Celebrating On</span>
+            <p class="font-serif-display text-2xl sm:text-3xl font-bold text-[#5e1820] leading-tight">
+              7 &amp; 8 February 2027
+            </p>
+            <div class="h-px w-16 bg-[#c59b46] my-2"></div>
+            <p class="text-sm sm:text-base font-medium text-[#2c1a1d]">Arunachalam Thangam Mahal</p>
+          </div>
+          <canvas id="scratchCanvas" width="420" height="175" aria-label="Scratch off gold foil to reveal wedding date"></canvas>
+        </div>
+
+        <div class="mt-6 flex items-center justify-center gap-4">
+          <button
+            id="resetScratchBtn"
+            type="button"
+            class="inline-flex items-center gap-2 px-5 py-2.5 rounded-full border border-[#5e1820]/40 bg-[#fffcf7] text-[#5e1820] text-sm font-medium hover:bg-[#5e1820] hover:text-[#faf6f0] transition shadow-sm cursor-pointer"
+          >
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M16.023 9.348h4.992v-.001M2.985 19.644v-4.992m0 0h4.992m-4.993 0l3.181 3.183a8.25 8.25 0 0013.803-3.7M4.031 9.865a8.25 8.25 0 0113.803-3.7l3.181 3.182m0-4.991v4.99" />
+            </svg>
+            Reset scratch card
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         6. EVENT SCHEDULE CARDS
+    ========================================================== -->
+    <section id="events" class="px-5 py-20 sm:py-24 max-w-4xl mx-auto">
+      <div class="text-center mb-14 reveal">
+        <p class="text-xs uppercase tracking-[0.28em] text-[#8f6823] font-semibold mb-2">Celebration Schedule</p>
+        <h2 class="font-serif-display text-4xl sm:text-5xl font-semibold text-[#5e1820]">Wedding Events</h2>
+      </div>
+
+      <div class="relative space-y-10 md:space-y-12 pl-12 md:pl-0">
+        <div class="timeline-line"></div>
+
+        <!-- Engagement -->
+        <div class="relative md:grid md:grid-cols-2 md:gap-12 items-center reveal reveal-delay-1">
+          <div class="hidden md:block"></div>
+          <div class="absolute -left-9 md:left-1/2 md:-translate-x-1/2 top-6 w-5 h-5 rounded-full bg-[#c59b46] border-4 border-[#faf6f0] shadow-md"></div>
+          <div class="royal-frame rounded-2xl p-6 sm:p-8 text-left">
+            <p class="uppercase tracking-[0.22em] text-xs font-semibold text-[#8f6823] mb-1">Engagement</p>
+            <h3 class="font-serif-display text-3xl font-semibold text-[#5e1820] mb-2">Sunday, 7 February 2027</h3>
+            <p class="inline-flex items-center gap-2 text-[#2c1a1d] font-medium bg-[#f4ebdc] px-3.5 py-1.5 rounded-full text-sm">
+              <svg class="w-4 h-4 text-[#8f6823]" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M12 6v6h4.5m4.5 0a9 9 0 11-18 0 9 9 0 0118 0z" />
+              </svg>
+              6:30 PM
+            </p>
+          </div>
+        </div>
+
+        <!-- Wedding -->
+        <div class="relative md:grid md:grid-cols-2 md:gap-12 items-center reveal reveal-delay-2">
+          <div class="royal-frame rounded-2xl p-6 sm:p-8 text-left md:text-right">
+            <p class="uppercase tracking-[0.22em] text-xs font-semibold text-[#8f6823] mb-1">Wedding</p>
+            <h3 class="font-serif-display text-3xl font-semibold text-[#5e1820] mb-2">Monday, 8 February 2027</h3>
+            <p class="inline-flex items-center gap-2 text-[#2c1a1d] font-medium bg-[#f4ebdc] px-3.5 py-1.5 rounded-full text-sm">
+              <svg class="w-4 h-4 text-[#8f6823]" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M12 6v6h4.5m4.5 0a9 9 0 11-18 0 9 9 0 0118 0z" />
+              </svg>
+              9:30 AM
+            </p>
+          </div>
+          <div class="absolute -left-9 md:left-1/2 md:-translate-x-1/2 top-6 w-5 h-5 rounded-full bg-[#5e1820] border-4 border-[#faf6f0] shadow-md"></div>
+          <div class="hidden md:block"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         LIVE COUNTDOWN & CALENDAR .ICS DOWNLOADS
+    ========================================================== -->
+    <section
+      id="countdown-section"
+      class="px-5 py-20 text-center relative overflow-hidden"
+      style="background: linear-gradient(155deg, #5e1820 0%, #3b0c12 100%); color: #faf6f0;"
+    >
+      <div class="max-w-3xl mx-auto relative z-10 reveal">
+        <p class="uppercase tracking-[0.28em] text-xs text-[#e8cc8c] font-semibold mb-2">Until The Auspicious Moment</p>
+        <h2 class="font-serif-display text-4xl sm:text-5xl font-semibold mb-10 text-[#faf6f0]">Counting the days</h2>
+
+        <div class="grid grid-cols-2 sm:grid-cols-4 gap-4 sm:gap-5 mb-10">
+          <div class="rounded-2xl border border-[#e8cc8c]/40 bg-[#faf6f0]/10 backdrop-blur-sm py-6 px-3">
+            <div id="cd-days" class="font-serif-display text-5xl sm:text-6xl font-semibold text-[#e8cc8c] leading-none">00</div>
+            <div class="text-xs uppercase tracking-[0.2em] text-[#f3e6cf] mt-2">Days</div>
+          </div>
+          <div class="rounded-2xl border border-[#e8cc8c]/40 bg-[#faf6f0]/10 backdrop-blur-sm py-6 px-3">
+            <div id="cd-hours" class="font-serif-display text-5xl sm:text-6xl font-semibold text-[#e8cc8c] leading-none">00</div>
+            <div class="text-xs uppercase tracking-[0.2em] text-[#f3e6cf] mt-2">Hours</div>
+          </div>
+          <div class="rounded-2xl border border-[#e8cc8c]/40 bg-[#faf6f0]/10 backdrop-blur-sm py-6 px-3">
+            <div id="cd-minutes" class="font-serif-display text-5xl sm:text-6xl font-semibold text-[#e8cc8c] leading-none">00</div>
+            <div class="text-xs uppercase tracking-[0.2em] text-[#f3e6cf] mt-2">Minutes</div>
+          </div>
+          <div class="rounded-2xl border border-[#e8cc8c]/40 bg-[#faf6f0]/10 backdrop-blur-sm py-6 px-3">
+            <div id="cd-seconds" class="font-serif-display text-5xl sm:text-6xl font-semibold text-[#e8cc8c] leading-none">00</div>
+            <div class="text-xs uppercase tracking-[0.2em] text-[#f3e6cf] mt-2">Seconds</div>
+          </div>
+        </div>
+
+        <div class="flex flex-col sm:flex-row items-center justify-center gap-4">
+          <button
+            type="button"
+            onclick="downloadICS('engagement')"
+            class="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-full bg-[#e8cc8c] text-[#3b0c12] font-semibold text-sm hover:bg-[#f2dfb0] transition shadow-lg cursor-pointer"
+          >
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M6.75 3v2.25M17.25 3v2.25M3 18.75V7.5a2.25 2.25 0 012.25-2.25h13.5A2.25 2.25 0 0121 7.5v11.25m-18 0A2.25 2.25 0 005.25 21h13.5A2.25 2.25 0 0021 18.75m-18 0v-7.5A2.25 2.25 0 015.25 9h13.5A2.25 2.25 0 0121 11.25v7.5" />
+            </svg>
+            Add engagement to calendar
+          </button>
+          <button
+            type="button"
+            onclick="downloadICS('wedding')"
+            class="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-full border border-[#e8cc8c] bg-transparent text-[#e8cc8c] font-semibold text-sm hover:bg-[#e8cc8c]/15 transition cursor-pointer"
+          >
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M6.75 3v2.25M17.25 3v2.25M3 18.75V7.5a2.25 2.25 0 012.25-2.25h13.5A2.25 2.25 0 0121 7.5v11.25m-18 0A2.25 2.25 0 005.25 21h13.5A2.25 2.25 0 0021 18.75m-18 0v-7.5A2.25 2.25 0 015.25 9h13.5A2.25 2.25 0 0121 11.25v7.5" />
+            </svg>
+            Add wedding to calendar
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         7. FAMILIES' BLESSINGS & VENUE
+    ========================================================== -->
+    <section id="venue" class="px-5 py-20 sm:py-24 max-w-4xl mx-auto text-center">
+      <div class="reveal mb-12">
+        <p class="text-xs uppercase tracking-[0.28em] text-[#8f6823] font-semibold mb-3">With Our Families’ Blessings</p>
+        <p class="font-serif-display text-2xl sm:text-3xl text-[#2c1a1d] leading-relaxed max-w-2xl mx-auto">
+          With our families’ blessings — <span class="text-[#5e1820] font-semibold">Sasikumar &amp; Pattu</span> and <span class="text-[#5e1820] font-semibold">Muthu &amp; Santhi</span> warmly welcome you to share our joy.
+        </p>
+      </div>
+
+      <div class="royal-frame rounded-3xl p-8 sm:p-12 max-w-xl mx-auto reveal reveal-delay-1">
+        <div class="w-14 h-14 mx-auto mb-5 rounded-full bg-[#5e1820]/10 border border-[#c59b46]/50 flex items-center justify-center text-[#5e1820]">
+          <svg class="w-7 h-7" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M15 10.5a3 3 0 11-6 0 3 3 0 016 0z" />
+            <path stroke-linecap="round" stroke-linejoin="round" d="M19.5 10.5c0 7.142-7.5 11.25-7.5 11.25S4.5 17.642 4.5 10.5a7.5 7.5 0 1115 0z" />
+          </svg>
+        </div>
+        <p class="text-xs uppercase tracking-[0.26em] text-[#8f6823] font-semibold mb-2">Venue</p>
+        <h2 class="font-serif-display text-3xl sm:text-4xl font-semibold text-[#5e1820] mb-6">Arunachalam Thangam Mahal</h2>
+        <a
+          href="https://www.google.com/maps/search/?api=1&query=Arunachalam+Thangam+Mahal"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="inline-flex items-center justify-center gap-2 px-7 py-3.5 rounded-full bg-[#5e1820] text-[#faf6f0] font-medium text-sm hover:bg-[#7b2431] transition shadow-md"
+        >
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M9 6.75V15m6-6v8.25m.503 3.498l4.875-2.437c.381-.19.622-.58.622-1.006V4.82c0-.836-.88-1.38-1.628-1.006l-3.869 1.934c-.317.159-.69.159-1.006 0L9.503 3.252a1.125 1.125 0 00-1.006 0L3.622 5.689C3.24 5.88 3 6.27 3 6.695V19.18c0 .836.88 1.38 1.628 1.006l3.869-1.934c.317-.159.69-.159 1.006 0l4.994 2.497c.317.158.69.158 1.006 0z" />
+          </svg>
+          Get directions
+        </a>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         8. TAMIL BLESSING & THIRUKKURAL CLOSING
+    ========================================================== -->
+    <footer id="blessing" class="px-5 py-20 sm:py-24 bg-[#f4ebdc] border-t border-[#e5d5b7] text-center">
+      <div class="max-w-3xl mx-auto reveal">
+        <div class="flex items-center justify-center gap-3 mb-8">
+          <span class="h-px w-16 bg-gradient-to-r from-transparent to-[#c59b46]"></span>
+          <svg class="w-5 h-5 text-[#8f6823]" viewBox="0 0 24 24" fill="currentColor">
+            <path d="M12 2L14.8 9.2L22 12L14.8 14.8L12 22L9.2 14.8L2 12L9.2 9.2L12 2Z"/>
+          </svg>
+          <span class="h-px w-16 bg-gradient-to-l from-transparent to-[#c59b46]"></span>
+        </div>
+
+        <p class="font-tamil text-lg sm:text-xl md:text-2xl text-[#2c1a1d] leading-relaxed mb-8">
+          எங்கள் திருமண விழாவிற்கு குடும்பத்துடன் வருகை தந்து, மணமக்களை வாழ்த்துமாறு அன்புடன் அழைக்கிறோம்.
+        </p>
+
+        <div class="mb-10 flex flex-col items-center text-center">
+          <p class="font-serif-display text-3xl sm:text-4xl font-semibold text-[#5e1820] tracking-wide leading-tight">
+            Mani <span class="font-script text-4xl sm:text-5xl text-[#8f6823] mx-1 font-normal">&amp;</span> Sarubala
+          </p>
+          <p class="font-heading text-xs uppercase tracking-[0.22em] text-[#8f6823] mt-2 font-medium">With love from both our families</p>
+        </div>
+
+        <blockquote class="royal-frame rounded-2xl p-6 sm:p-8 max-w-xl mx-auto">
+          <p class="font-tamil text-base sm:text-lg md:text-xl font-medium text-[#5e1820] leading-loose">
+            அன்பும் அறனும் உடைத்தாயின் இல்வாழ்க்கை<br />
+            பண்பும் பயனும் அது.
+          </p>
+          <p class="text-xs uppercase tracking-[0.22em] text-[#8f6823] mt-3 font-semibold">— திருக்குறள்</p>
+        </blockquote>
+      </div>
+    </footer>
+  </main>
+
+  <script>
+    // =========================================================
+    // 0. Full-Screen Cover Gate ("Open Invitation") Logic
+    // =========================================================
+    const coverGate = document.getElementById('coverGate');
+    const coverSealBtn = document.getElementById('coverSealBtn');
+    const openInviteBtn = document.getElementById('openInviteBtn');
+
+    function openInvitation() {
+      if (!coverGate || coverGate.classList.contains('opened')) return;
+      coverGate.classList.add('opened');
+      document.body.classList.remove('cover-locked');
+      window.scrollTo({ top: 0, behavior: 'instant' });
+      setTimeout(() => {
+        coverGate.style.display = 'none';
+      }, 1200);
+    }
+
+    if (coverSealBtn) coverSealBtn.addEventListener('click', openInvitation);
+    if (openInviteBtn) openInviteBtn.addEventListener('click', openInvitation);
+
+    // =========================================================
+    // 1. Toast Notification Helper
+    // =========================================================
+    let toastTimer = null;
+    function showToast(message) {
+      const toast = document.getElementById('toast');
+      if (!toast) return;
+      toast.textContent = message;
+      toast.classList.add('show');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
+        toast.classList.remove('show');
+      }, 2800);
+    }
+
+    // =========================================================
+    // 2. Scroll Progress Bar & Scroll-Triggered Reveals
+    // =========================================================
+    window.addEventListener('scroll', () => {
+      const scrollTop = document.documentElement.scrollTop || document.body.scrollTop;
+      const scrollHeight = document.documentElement.scrollHeight - document.documentElement.clientHeight;
+      const progress = scrollHeight > 0 ? (scrollTop / scrollHeight) * 100 : 0;
+      const bar = document.getElementById('scrollProgress');
+      if (bar) bar.style.width = `${progress}%`;
+    });
+
+    const revealElements = document.querySelectorAll('.reveal');
+    if ('IntersectionObserver' in window) {
+      const observer = new IntersectionObserver((entries, obs) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('visible');
+            obs.unobserve(entry.target);
+          }
+        });
+      }, { threshold: 0.14, rootMargin: '0px 0px -40px 0px' });
+
+      revealElements.forEach((el) => observer.observe(el));
+    } else {
+      revealElements.forEach((el) => el.classList.add('visible'));
+    }
+
+    // =========================================================
+    // 4. Interactive Gold-Foil HTML5 Scratch Card
+    // =========================================================
+    const canvas = document.getElementById('scratchCanvas');
+    const ctx = canvas.getContext('2d');
+    const resetBtn = document.getElementById('resetScratchBtn');
+    let isScratching = false;
+
+    function drawGoldFoil() {
+      ctx.globalCompositeOperation = 'source-over';
+      const w = canvas.width;
+      const h = canvas.height;
+
+      const grad = ctx.createLinearGradient(0, 0, w, h);
+      grad.addColorStop(0, '#a67b30');
+      grad.addColorStop(0.28, '#e8cc8c');
+      grad.addColorStop(0.55, '#c59b46');
+      grad.addColorStop(0.8, '#ecd49c');
+      grad.addColorStop(1, '#8f6823');
+      ctx.fillStyle = grad;
+      ctx.fillRect(0, 0, w, h);
+
+      for (let i = 0; i < 160; i++) {
+        const sx = Math.random() * w;
+        const sy = Math.random() * h;
+        const r = Math.random() * 1.6;
+        ctx.fillStyle = Math.random() > 0.5 ? 'rgba(255,255,255,0.28)' : 'rgba(94,24,32,0.1)';
+        ctx.beginPath();
+        ctx.arc(sx, sy, r, 0, Math.PI * 2);
+        ctx.fill();
+      }
+
+      ctx.strokeStyle = 'rgba(59, 12, 18, 0.35)';
+      ctx.lineWidth = 1.5;
+      ctx.setLineDash([6, 5]);
+      ctx.strokeRect(12, 12, w - 24, h - 24);
+      ctx.setLineDash([]);
+
+      ctx.fillStyle = '#3b0c12';
+      ctx.font = '600 18px "Playfair Display", serif';
+      ctx.textAlign = 'center';
+      ctx.textBaseline = 'middle';
+      ctx.fillText('Scratch here to reveal', w / 2, h / 2 - 10);
+      ctx.font = '500 11px "Cinzel", serif';
+      ctx.fillText('SAVE THE DATE', w / 2, h / 2 + 16);
+    }
+
+    function scratchAt(clientX, clientY) {
+      const rect = canvas.getBoundingClientRect();
+      const x = ((clientX - rect.left) / rect.width) * canvas.width;
+      const y = ((clientY - rect.top) / rect.height) * canvas.height;
+      ctx.globalCompositeOperation = 'destination-out';
+      ctx.beginPath();
+      ctx.arc(x, y, 24, 0, Math.PI * 2);
+      ctx.fill();
+    }
+
+    canvas.addEventListener('pointerdown', (e) => {
+      isScratching = true;
+      scratchAt(e.clientX, e.clientY);
+    });
+    canvas.addEventListener('pointermove', (e) => {
+      if (!isScratching) return;
+      scratchAt(e.clientX, e.clientY);
+    });
+    window.addEventListener('pointerup', () => {
+      isScratching = false;
+    });
+
+    canvas.addEventListener('touchstart', (e) => {
+      if (e.touches.length > 0) {
+        isScratching = true;
+        scratchAt(e.touches[0].clientX, e.touches[0].clientY);
+      }
+    }, { passive: true });
+    canvas.addEventListener('touchmove', (e) => {
+      if (!isScratching || e.touches.length === 0) return;
+      scratchAt(e.touches[0].clientX, e.touches[0].clientY);
+    }, { passive: true });
+    window.addEventListener('touchend', () => {
+      isScratching = false;
+    });
+
+    resetBtn.addEventListener('click', () => {
+      drawGoldFoil();
+      showToast('Scratch card reset!');
+    });
+
+    drawGoldFoil();
+
+    // =========================================================
+    // 5. Live Countdown to Monday, 8 February 2027, 9:30 AM IST
+    // =========================================================
+    const weddingDateMs = new Date('2027-02-08T09:30:00+05:30').getTime();
+
+    function updateCountdown() {
+      const now = Date.now();
+      const diff = Math.max(0, weddingDateMs - now);
+
+      const days = Math.floor(diff / (1000 * 60 * 60 * 24));
+      const hours = Math.floor((diff / (1000 * 60 * 60)) % 24);
+      const minutes = Math.floor((diff / (1000 * 60)) % 60);
+      const seconds = Math.floor((diff / 1000) % 60);
+
+      document.getElementById('cd-days').textContent = String(days).padStart(2, '0');
+      document.getElementById('cd-hours').textContent = String(hours).padStart(2, '0');
+      document.getElementById('cd-minutes').textContent = String(minutes).padStart(2, '0');
+      document.getElementById('cd-seconds').textContent = String(seconds).padStart(2, '0');
+    }
+
+    updateCountdown();
+    setInterval(updateCountdown, 1000);
+
+    // =========================================================
+    // 6. Calendar .ICS File Generator
+    // =========================================================
+    function downloadICS(type) {
+      const isEngagement = type === 'engagement';
+      const summary = isEngagement
+        ? 'Mani Bharathi & Sarubala — Engagement'
+        : 'Mani Bharathi & Sarubala — Wedding';
+      const description = isEngagement
+        ? 'Engagement ceremony of Mani Bharathi & Sarubala at Arunachalam Thangam Mahal.'
+        : 'Wedding ceremony of Mani Bharathi & Sarubala at Arunachalam Thangam Mahal.';
+      const dtStart = isEngagement ? '20270207T130000Z' : '20270208T040000Z';
+      const dtEnd = isEngagement ? '20270207T150000Z' : '20270208T060000Z';
+      const dtStamp = new Date().toISOString().replace(/[-:]/g, '').split('.')[0] + 'Z';
+
+      const icsContent = [
+        'BEGIN:VCALENDAR',
+        'VERSION:2.0',
+        'PRODID:-//Mani Bharathi & Sarubala//Wedding Invitation//EN',
+        'CALSCALE:GREGORIAN',
+        'METHOD:PUBLISH',
+        'BEGIN:VEVENT',
+        `UID:${type}-mani-sarubala-2027@wedding.local`,
+        `DTSTAMP:${dtStamp}`,
+        `DTSTART:${dtStart}`,
+        `DTEND:${dtEnd}`,
+        `SUMMARY:${summary}`,
+        `DESCRIPTION:${description}`,
+        'LOCATION:Arunachalam Thangam Mahal',
+        'END:VEVENT',
+        'END:VCALENDAR'
+      ].join('\r\n');
+
+      const blob = new Blob([icsContent], { type: 'text/calendar;charset=utf-8' });
+      const url = URL.createObjectURL(blob);
+      const link = document.createElement('a');
+      link.href = url;
+      link.download = isEngagement
+        ? 'mani-sarubala-engagement.ics'
+        : 'mani-sarubala-wedding.ics';
+      document.body.appendChild(link);
+      link.click();
+      document.body.removeChild(link);
+      URL.revokeObjectURL(url);
+
+      showToast(isEngagement ? 'Engagement calendar file downloaded!' : 'Wedding calendar file downloaded!');
+    }
+  </script>
+</body>
+</html>
